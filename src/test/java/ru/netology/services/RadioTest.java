@@ -7,7 +7,7 @@ public class RadioTest {
 
 @Test
 
-    public void shouldSetRadioStation() { //тестируем выставление значения радостанции, например 9
+    public void shouldSetRadioStation() { //тестируем выставление значения радостанции, например 7
     Radio radio = new Radio();
 
     radio.setNumberCurrentRadio(7);
@@ -20,9 +20,9 @@ public class RadioTest {
 }
 
     @Test
-    public void shouldNotSetNumberRadioStationAboveMax() { //тестируем, что при попытке выставить номер радиостанции выше 9, ничего не произойдет
+    public void shouldNotSetNumberRadioStationAboveMax() { //тестируем, что при попытке выставить номер радиостанции 10 текущая станция будет 0
         Radio radio = new Radio();
-        radio.setNumberCurrentRadio(15);
+        radio.setNumberCurrentRadio(10);
 
         int expected = 0;
         int actual = radio.getNumberCurrentRadio();
@@ -68,7 +68,7 @@ public class RadioTest {
     }
 
     @Test
-    public void shouldSetMaxNumberCurrentRadioWhenZero() { // проверяем, что при екущем значении радиостанции 0 и нажатии кнопки назад отразится номер станции максимально возможный, т.е. 9
+    public void shouldSetMaxNumberCurrentRadioWhenZero() { // проверяем, что при текущем значении радиостанции 0 и нажатии кнопки назад отразится номер станции максимально возможный, т.е. 9
     Radio radio = new Radio();
     radio.setNumberCurrentRadio(0);
 
@@ -93,7 +93,7 @@ public class RadioTest {
         Assertions.assertEquals(expected, actual);
     }
 
-    // Тесты для громкости радиоприемника
+     //Тесты для громкости радиоприемника - не изменились
 
     @Test
 

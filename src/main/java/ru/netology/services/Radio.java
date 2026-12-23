@@ -2,11 +2,23 @@ package ru.netology.services;
 
 public class Radio {
 
-    private int numberCurrentRadio;
-    private int maxNumberCurrentRadio = 9; //максимально допустимый номер радиостанции
+    private int numberCurrentRadio; //задаем переменную номера текущей радиостанции
+    private int amountOfRadioStations; //задаем переменную максимально допустимого количества радиостанций
+
+    public Radio() {
+        amountOfRadioStations = 10; // задаём количество радиостанций по умолчанию 10 (конструктор без параметров)
+    }
+
+    public Radio(int amountOfRadioStations) {
+        this.amountOfRadioStations = amountOfRadioStations; //задаем желаемое количество радиостанций
+    }
 
     public int getNumberCurrentRadio() {
         return numberCurrentRadio; //вводим метод getter для получения данных о номере радиостанции
+    }
+
+    public int getAmountOfRadioStations() {
+        return  amountOfRadioStations; //вводим метод getter для получения данных о количестве радиостанций
     }
 
     public void setNumberCurrentRadio(int newNumberCurrentRadio) { //вводим метод setter чтобы менять данные
@@ -14,29 +26,29 @@ public class Radio {
             return;
         }
 
-        if (newNumberCurrentRadio > maxNumberCurrentRadio) {
-            return;
+        if (newNumberCurrentRadio > amountOfRadioStations - 1) {
+            return; //если новый номер радиостанции больше нуля, то количество станций минус 1, т.е. 10-1=9
         }
         numberCurrentRadio = newNumberCurrentRadio;
     }
 
     public void next() {
-        if(numberCurrentRadio == maxNumberCurrentRadio) {
-            numberCurrentRadio = 0; //после достижения номера станции 9 при нажатии кнопки next следующая 0
-        } else {
-            numberCurrentRadio = numberCurrentRadio + 1; //в остальных случаях обычное переключение станций
-        }
+            if (numberCurrentRadio == amountOfRadioStations - 1) {
+                numberCurrentRadio = 0; // если номер тек радиостанции равен максимальное кол-во станций минус 1 (10-1=9), то текущая станция при нажатии кнопки next становится 0
+            } else {
+                numberCurrentRadio = numberCurrentRadio + 1; //в остальных случаях обычное переключение станций, т.е. текущий номер при нажтии кнопки некст увеличивается на один
+            }
     }
 
     public void prev() {
         if (numberCurrentRadio == 0) {
-            numberCurrentRadio = maxNumberCurrentRadio; // если текущий номер станции равен 0 и нажимаем кнопку prev для переключения назад, то выставляется максимально допустимое значение 9
+            numberCurrentRadio = amountOfRadioStations - 1; // если текущий номер станции равен 0 и нажимаем кнопку prev для переключения назад, то выставляется максимально допустимое значение 9
         } else {
             numberCurrentRadio = numberCurrentRadio - 1; // в противном случае, если текущий номер иной, то при нажатиии кнопки назад, номер станции уменьшается на единицу
         }
     }
 
-    // Громкость радиоприемника
+    // Громкость радиоприемника - не изменилось
 
     private int currentVolume;
     private int maxCurrentVolume = 100; //максимально допустимая величина громкости радиоприемника 100
