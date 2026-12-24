@@ -5,24 +5,24 @@ import org.junit.jupiter.api.Test;
 
 public class RadioTest {
 
-@Test
+    @Test
 
-    public void shouldSetRadioStation() { //тестируем выставление значения радостанции, например 9
-    Radio radio = new Radio();
+    public void shouldSetRadioStation() { //тестируем выставление значения радостанции, например 7
+        Radio radio = new Radio();
 
-    radio.setNumberCurrentRadio(7);
+        radio.setNumberCurrentRadio(7);
 
-    int expected = 7;
-    int actual = radio.getNumberCurrentRadio();
+        int expected = 7;
+        int actual = radio.getNumberCurrentRadio();
 
-    Assertions.assertEquals(expected, actual);
+        Assertions.assertEquals(expected, actual);
 
-}
+    }
 
     @Test
-    public void shouldNotSetNumberRadioStationAboveMax() { //тестируем, что при попытке выставить номер радиостанции выше 9, ничего не произойдет
+    public void shouldNotSetNumberRadioStationAboveMax() { //тестируем, что при попытке выставить номер радиостанции 10 текущая станция будет 0
         Radio radio = new Radio();
-        radio.setNumberCurrentRadio(15);
+        radio.setNumberCurrentRadio(10);
 
         int expected = 0;
         int actual = radio.getNumberCurrentRadio();
@@ -43,15 +43,15 @@ public class RadioTest {
 
     @Test
     public void shouldSetToZeroWhenNumberCurrentRadioIsLast() { // тестируем, что при достижении станцией номера 9 и нажатия кнопки next номер станции становится 0
-    Radio radio = new Radio();
-    radio.setNumberCurrentRadio(9);
+        Radio radio = new Radio();
+        radio.setNumberCurrentRadio(9);
 
-    radio.next();
+        radio.next();
 
-    int expected = 0;
-    int actual = radio.getNumberCurrentRadio();
+        int expected = 0;
+        int actual = radio.getNumberCurrentRadio();
 
-    Assertions.assertEquals(expected, actual);
+        Assertions.assertEquals(expected, actual);
     }
 
     @Test
@@ -68,16 +68,16 @@ public class RadioTest {
     }
 
     @Test
-    public void shouldSetMaxNumberCurrentRadioWhenZero() { // проверяем, что при екущем значении радиостанции 0 и нажатии кнопки назад отразится номер станции максимально возможный, т.е. 9
-    Radio radio = new Radio();
-    radio.setNumberCurrentRadio(0);
+    public void shouldSetMaxNumberCurrentRadioWhenZero() { // проверяем, что при текущем значении радиостанции 0 и нажатии кнопки назад отразится номер станции максимально возможный, т.е. 9
+        Radio radio = new Radio();
+        radio.setNumberCurrentRadio(0);
 
-    radio.prev();
+        radio.prev();
 
-    int expected = 9;
-    int actual = radio.getNumberCurrentRadio();
+        int expected = 9;
+        int actual = radio.getNumberCurrentRadio();
 
-    Assertions.assertEquals(expected, actual);
+        Assertions.assertEquals(expected, actual);
     }
 
     @Test
@@ -93,7 +93,7 @@ public class RadioTest {
         Assertions.assertEquals(expected, actual);
     }
 
-    // Тесты для громкости радиоприемника
+    //Тесты для громкости радиоприемника - не изменились
 
     @Test
 
@@ -184,7 +184,4 @@ public class RadioTest {
 
         Assertions.assertEquals(expected, actual);
     }
-
-
-
 }
