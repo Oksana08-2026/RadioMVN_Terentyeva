@@ -12,13 +12,13 @@ public class Radio {
     public Radio(int amountOfRadioStations) {
         this.amountOfRadioStations = amountOfRadioStations; //задаем желаемое количество радиостанций
     }
-
+gi
     public int getNumberCurrentRadio() {
         return numberCurrentRadio; //вводим метод getter для получения данных о номере радиостанции
     }
 
     public int getAmountOfRadioStations() {
-        return  amountOfRadioStations; //вводим метод getter для получения данных о количестве радиостанций
+        return amountOfRadioStations; //вводим метод getter для получения данных о количестве радиостанций
     }
 
     public void setNumberCurrentRadio(int newNumberCurrentRadio) { //вводим метод setter чтобы менять данные
@@ -33,11 +33,11 @@ public class Radio {
     }
 
     public void next() {
-            if (numberCurrentRadio == amountOfRadioStations - 1) {
-                numberCurrentRadio = 0; // если номер тек радиостанции равен максимальное кол-во станций минус 1 (10-1=9), то текущая станция при нажатии кнопки next становится 0
-            } else {
-                numberCurrentRadio = numberCurrentRadio + 1; //в остальных случаях обычное переключение станций, т.е. текущий номер при нажтии кнопки некст увеличивается на один
-            }
+        if (numberCurrentRadio == amountOfRadioStations - 1) {
+            numberCurrentRadio = 0; // если номер тек радиостанции равен максимальное кол-во станций минус 1 (10-1=9), то текущая станция при нажатии кнопки next становится 0
+        } else {
+            numberCurrentRadio = numberCurrentRadio + 1; //в остальных случаях обычное переключение станций, т.е. текущий номер при нажтии кнопки некст увеличивается на один
+        }
     }
 
     public void prev() {
@@ -69,7 +69,7 @@ public class Radio {
     }
 
     public void increaseVolume() { //метод увеличения громкости
-        if(currentVolume < maxCurrentVolume) {
+        if (currentVolume < maxCurrentVolume) {
             currentVolume = currentVolume + 1; // если текущее значение громкости меньше максимального, то при нажатии (+) значение увеличивается на единицу
         }
     }
