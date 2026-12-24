@@ -12,7 +12,7 @@ public class Radio {
     public Radio(int amountOfRadioStations) {
         this.amountOfRadioStations = amountOfRadioStations; //задаем желаемое количество радиостанций
     }
-gi
+
     public int getNumberCurrentRadio() {
         return numberCurrentRadio; //вводим метод getter для получения данных о номере радиостанции
     }
